@@ -122,6 +122,12 @@ def test_full_run():
         # 같은 주에 다시 돌리면 덮어쓴다
         main.run(os.path.join(root, "config.yaml"), os.path.join(root, "joon.yaml"), d, TODAY, pause=0)
         assert len(json.load(open(os.path.join(d, "weekly.json"), encoding="utf-8"))) == 1
+        # AI가 실패해도 이번 주 리포트는 지워지지 않는다
+        ai._call = lambda *a, **k: (_ for _ in ()).throw(ai.GeminiError("quota"))
+        main.run(os.path.join(root, "config.yaml"), os.path.join(root, "joon.yaml"), d, TODAY, pause=0)
+        kept = json.load(open(os.path.join(d, "weekly.json"), encoding="utf-8"))[0]
+        assert kept["ideas"] and kept["headline"]
+        ai._call = fake_call
     return w
 
 

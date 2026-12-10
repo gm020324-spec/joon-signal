@@ -69,7 +69,7 @@ def _call(prompt, models):
                     continue
                 errors.append(f"{model}: 일시적 오류(HTTP {r.status_code})")
                 break
-            if r.status_code in (400, 404) and "not found" in r.text.lower():
+            if r.status_code == 404 or (r.status_code == 400 and "not found" in r.text.lower()):
                 errors.append(f"{model}: 모델 없음")
                 break
             if r.status_code != 200:

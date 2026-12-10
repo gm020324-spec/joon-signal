@@ -197,6 +197,12 @@ def run(config_path=None, joon_path=None, data_dir=None, today=None, pause=4):
                   "picks": plan.get("seoul", {}).get("picks", [])},
         "ai_influencers": {"summary": plan.get("ai_influencers", {}).get("summary", []), "news": ai_news},
     }
+    prev = next((w for w in weekly if w.get("week") == week_id), None)
+    if not ideas and prev and prev.get("ideas"):
+        # AI 분석이 실패했으면 이번 주에 이미 만든 리포트를 지우지 않고 그대로 둔다
+        log("AI 분석 실패: 이번 주 기존 리포트를 유지합니다")
+        status["report"] = {"ok": False, "error": "AI 분석이 실패해 이번 주 기존 리포트를 유지했어요"}
+        report = prev
     weekly = [report] + [w for w in weekly if w.get("week") != week_id]
     store.save("weekly.json", weekly[: cfg.get("keep_weeks", 12)])
 
