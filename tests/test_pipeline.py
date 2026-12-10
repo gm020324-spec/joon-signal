@@ -110,6 +110,9 @@ def test_full_run():
         assert len(w["trends"]) == 3 and all(len(t["sources"]) == 4 for t in w["trends"])
         assert {t["fit"] for t in w["trends"]} == {"go", "adapt", "skip"}
         assert w["ideas"][0]["template"] == "Wearing vs Styling"
+        # 테스트 판정에서 Wearing vs Styling은 첫 항목이 아니면 다른 판정일 수 있으니 경고 규칙만 확인
+        skipped = {t["name"] for t in w["trends"] if t["fit"] == "skip"}
+        assert all(("패스" in i["caution"]) == (i["template"] in skipped) for i in w["ideas"])
         assert w["ideas"][0]["steps"] == ["컷1", "컷2", "컷3"]
         assert w["ideas"][0]["credits"] == 84 and w["ideas"][0]["credits_with_retry"] == 126
         assert w["seoul"]["data"]["shares"] and w["seoul"]["data"]["spikes"]

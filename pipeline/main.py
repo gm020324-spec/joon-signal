@@ -130,8 +130,9 @@ def run(config_path=None, joon_path=None, data_dir=None, today=None, pause=4):
         ctx = {
             "today": today.isoformat(),
             "shortform": {
-                "trends": [{k: t.get(k) for k in ("key", "name", "kind", "platform", "stage", "how",
-                                                  "audio", "licensed", "length")} for t in trends[:90]],
+                "trends": [{"key": t["key"], "name": t["name"], "kind": t.get("kind"), "stage": t.get("stage"),
+                            "how": (t.get("how") or "")[:120], "audio": t.get("audio"),
+                            "licensed": t.get("licensed")} for t in trends[:160]],
                 "news": [{"title": h["title"], "lang": h["lang"], "date": h["date"]} for h in shortform_news[:20]],
             },
             "seoul_life": seoul,
@@ -162,6 +163,11 @@ def run(config_path=None, joon_path=None, data_dir=None, today=None, pause=4):
         # 템플릿을 트렌드 key로 답한 경우 원래 이름으로 바꾼다
         tpl = idea.get("template", "")
         idea["template"] = names.get(tpl) or names.get(_key(tpl)) or tpl
+        # 패스(skip) 판정을 받은 트렌드로 짠 아이디어에는 경고를 붙인다
+        v = verdicts.get(tpl) or verdicts.get(_key(idea["template"])) or {}
+        if v.get("fit") == "skip":
+            note = f"이 템플릿은 이번 주 '패스' 판정을 받았어요: {v.get('reason', '')}"
+            idea["caution"] = (idea.get("caution", "") + " " + note).strip()
         # 단계 앞에 붙은 "1." 같은 번호는 대시보드가 붙이므로 뺀다
         idea["steps"] = [re.sub(r"^\s*\d+[.)]\s*", "", str(x)) for x in idea.get("steps", [])]
         try:

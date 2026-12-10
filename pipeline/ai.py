@@ -137,7 +137,7 @@ def weekly_plan(context, joon, lang):
 할 일:
 1. headline: 이번 주 숏폼 기획 관점의 한 문장 요약.
    summary: 핵심 3개 (각 한두 문장, 데이터 근거).
-2. trends: shortform.trends의 모든 항목(key 그대로)을 판정하라.
+2. trends: shortform.trends의 모든 항목(key 그대로)을 하나도 빠짐없이 판정하라. reason과 angle은 짧게.
    fit = go(그대로 쓸 수 있음) | adapt(준에 맞게 바꾸면 가능) | skip(맞지 않음)
    reason: 판정 이유 한 문장. conflict_rules에 걸리면 어떤 충돌인지 써라.
    angle: go/adapt면 준이 어떻게 쓰면 되는지 한 문장 (skip이면 빈 문자열).
@@ -148,7 +148,8 @@ def weekly_plan(context, joon, lang):
    summary: 이번 주 AI 인플루언서 업계에서 준이 알아야 할 것 2~3개 (각 한 문장).
    flags: 준이 참고하거나 피해야 할 헤드라인 최대 4개 [{{"id": "헤드라인 id", "note": "왜 중요한지"}}].
 5. ideas: 다음 주에 찍을 에피소드 정확히 3개.
-   - 가능하면 go/adapt 트렌드를 쓰고, 셋 중 최소 하나는 With Her 축.
+   - template은 go/adapt 판정을 받은 트렌드나 '자체 시리즈'만 쓴다. skip 판정 트렌드는 절대 쓰지 마라.
+   - 셋 중 최소 하나는 With Her 축. conflict_rules를 어기는 연출(커플 투샷, 소프트런칭, 댄스, 립싱크)은 넣지 마라.
    - recent_ideas와 겹치지 않게.
    - 각 항목: axis(A/B/C/D 중 하나와 이름), title(영어 훅 한 줄), template(쓴 트렌드 이름 또는 '자체 시리즈'),
      joon_element(준 설정의 어느 부분), steps(15초 안의 컷 흐름 3~5단계, 각 짧게),
