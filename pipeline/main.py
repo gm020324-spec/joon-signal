@@ -131,7 +131,7 @@ def run(config_path=None, joon_path=None, data_dir=None, today=None, pause=4):
             "today": today.isoformat(),
             "shortform": {
                 "trends": [{k: t.get(k) for k in ("key", "name", "kind", "platform", "stage", "how",
-                                                  "audio", "licensed", "length")} for t in trends[:40]],
+                                                  "audio", "licensed", "length")} for t in trends[:90]],
                 "news": [{"title": h["title"], "lang": h["lang"], "date": h["date"]} for h in shortform_news[:20]],
             },
             "seoul_life": seoul,

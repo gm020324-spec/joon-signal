@@ -54,8 +54,15 @@ def _call(prompt, models):
         model = queue.pop(0)
         tried.add(model)
         for attempt in range(3):
-            r = net.post_json(API.format(model=model), payload,
-                              headers={"x-goog-api-key": key})
+            try:
+                r = net.post_json(API.format(model=model), payload,
+                                  headers={"x-goog-api-key": key}, timeout=240)
+            except Exception as e:  # 응답이 늦거나 연결이 끊기면 잠시 후 다시 시도
+                if attempt < 2:
+                    time.sleep(20 * (attempt + 1))
+                    continue
+                errors.append(f"{model}: 연결 오류 {str(e)[:80]}")
+                break
             if r.status_code in (429, 500, 503):
                 if attempt < 2:
                     time.sleep(20 * (attempt + 1))
