@@ -82,7 +82,9 @@ def run(config_path=None, joon_path=None, data_dir=None, today=None, pause=4):
                 status[f"page:{name}"] = {"ok": False, "error": "GEMINI_API_KEY가 없어 트렌드를 뽑지 못함"}
                 continue
             data, used_model = ai.extract_trends(text, name, url, today.isoformat(), lang)
-            items = data.get("items", [])
+            # 모델이 {"items": [...]} 대신 목록만 돌려주는 경우도 받아 준다
+            items = data if isinstance(data, list) else data.get("items", [])
+            items = [it for it in items if isinstance(it, dict) and it.get("name")]
             for it in items:
                 it.update({"source": name, "url": url})
             found += items
@@ -154,8 +156,14 @@ def run(config_path=None, joon_path=None, data_dir=None, today=None, pause=4):
         t["reason"] = v.get("reason", "")
         t["angle"] = v.get("angle", "")
     cpc, rf = cfg.get("credits_per_clip", 28), cfg.get("retry_factor", 1.5)
+    names = {t["key"]: t["name"] for t in trends}
     ideas = []
     for idea in plan.get("ideas", [])[:3]:
+        # 템플릿을 트렌드 key로 답한 경우 원래 이름으로 바꾼다
+        tpl = idea.get("template", "")
+        idea["template"] = names.get(tpl) or names.get(_key(tpl)) or tpl
+        # 단계 앞에 붙은 "1." 같은 번호는 대시보드가 붙이므로 뺀다
+        idea["steps"] = [re.sub(r"^\s*\d+[.)]\s*", "", str(x)) for x in idea.get("steps", [])]
         try:
             clips = max(1, min(8, int(idea.get("clips", 3))))
         except (TypeError, ValueError):

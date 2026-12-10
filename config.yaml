@@ -10,7 +10,7 @@ project:
 
 # AI 설정 (Gemini). 모델이 없어지면 다음 모델로 자동 전환해요.
 ai:
-  models: ["gemini-3-flash", "gemini-3-flash-preview", "gemini-2.5-flash"]
+  models: ["gemini-3-flash", "gemini-3-flash-preview", "gemini-flash-latest", "gemini-2.5-flash"]
   output_language: "한국어"
 
 # 영상 비용 계산 기준 (Higgsfield 3~4초 컷 1개 = 28 크레딧, 2026년 12월 견적)

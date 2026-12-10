@@ -65,14 +65,15 @@ def fake_get(url, params=None, **kw):
 
 def fake_call(prompt, models):
     if "트렌드를 정리하는 리서치 보조원" in prompt:
-        return {"items": [
+        wrap = (lambda x: x["items"]) if "socialpilot.co/blog/tiktok" in prompt else (lambda x: x)
+        return wrap({"items": [
             {"name": "Wearing vs Styling", "kind": "format", "platform": "both", "stage": "peak",
              "how": "같은 아이템을 그냥 입은 컷과 스타일링한 컷으로 비교한다.", "audio": "", "licensed": False, "length": "", "seen": ""},
             {"name": "Christmas Wrapping Paper Reveal", "kind": "format", "platform": "instagram", "stage": "unknown",
              "how": "포장지를 찢고 나오며 제품을 보여 준다.", "audio": "", "licensed": False, "length": "6~12초", "seen": ""},
             {"name": "My Moon My Man Soft Launch", "kind": "format", "platform": "both", "stage": "fading",
              "how": "연인을 암시하는 흐린 컷 뒤 후렴에 공개한다.", "audio": "My Moon My Man (Finneas)", "licensed": True,
-             "length": "7~12초", "seen": ""}]}, "fake-model"
+             "length": "7~12초", "seen": ""}]}), "fake-model"
     if "숏폼 기획을 돕는 PD" in prompt:
         ctx = json.loads(prompt.split("[이번 주 데이터]\n")[1].split("\n\n할 일:")[0])
         keys = [t["key"] for t in ctx["shortform"]["trends"]]
@@ -85,8 +86,8 @@ def fake_call(prompt, models):
                        for i, k in enumerate(keys)],
             "seoul": {"note": "(테스트) 서울 메모", "picks": [{"keyword": "N Seoul Tower", "idea": "(테스트) 장면"}]},
             "ai_influencers": {"summary": ["(테스트) 동향"], "flags": [{"id": news_id, "note": "(테스트) 참고"}]},
-            "ideas": [{"axis": "A. The Taste", "title": "Same loafers. Different week.", "template": "Wearing vs Styling",
-                       "joon_element": "로퍼 디깅", "steps": ["컷1", "컷2", "컷3"], "last_line": "Anyway.",
+            "ideas": [{"axis": "A. The Taste", "title": "Same loafers. Different week.", "template": "wearingvsstyling",
+                       "joon_element": "로퍼 디깅", "steps": ["1. 컷1", "2) 컷2", "컷3"], "last_line": "Anyway.",
                        "clips": 3, "why_now": "(테스트)", "caution": ""}] * 3,
         }, "fake-model"
     raise AssertionError("알 수 없는 프롬프트")
@@ -108,6 +109,8 @@ def test_full_run():
         # 4개 출처가 같은 트렌드 3개를 냈으니 합쳐서 3개, 출처는 4개씩
         assert len(w["trends"]) == 3 and all(len(t["sources"]) == 4 for t in w["trends"])
         assert {t["fit"] for t in w["trends"]} == {"go", "adapt", "skip"}
+        assert w["ideas"][0]["template"] == "Wearing vs Styling"
+        assert w["ideas"][0]["steps"] == ["컷1", "컷2", "컷3"]
         assert w["ideas"][0]["credits"] == 84 and w["ideas"][0]["credits_with_retry"] == 126
         assert w["seoul"]["data"]["shares"] and w["seoul"]["data"]["spikes"]
         assert any(h.get("note") for h in w["ai_influencers"]["news"])
