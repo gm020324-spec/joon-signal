@@ -1,0 +1,61 @@
+# ─────────────────────────────────────────────────────────────
+# 준 시그널 설정 파일
+# 이 파일만 고치면 수집 대상과 분석 방식이 바뀌어요.
+# (# 뒤는 설명이라 프로그램이 무시합니다)
+# ─────────────────────────────────────────────────────────────
+
+project:
+  name: "준 시그널"
+  subtitle: "준의 숏폼 기획을 위한 주간 트렌드"
+
+# AI 설정 (Gemini). 모델이 없어지면 다음 모델로 자동 전환해요.
+ai:
+  models: ["gemini-3-flash", "gemini-3-flash-preview", "gemini-2.5-flash"]
+  output_language: "한국어"
+
+# 영상 비용 계산 기준 (Higgsfield 3~4초 컷 1개 = 28 크레딧, 2026년 12월 견적)
+credits_per_clip: 28
+retry_factor: 1.5        # 다시 만드는 경우를 고려한 배수
+
+# ① 숏폼 포맷·음원: 트렌드를 정리해 주는 공개 페이지
+#    AI가 페이지를 읽고 트렌드 이름·구조·음원·단계를 뽑아요.
+#    {month}는 실행하는 달(예: 2026-12)로 바뀝니다.
+#    페이지가 열리지 않으면 그 출처만 건너뛰고 나머지는 계속 돌아가요.
+trend_pages:
+  - name: "New Engen (인스타그램)"
+    url: "https://newengen.com/insights/instagram-trends/"
+  - name: "SocialPilot (틱톡)"
+    url: "https://www.socialpilot.co/blog/tiktok-trends"
+  - name: "SocialPilot (릴스 음원)"
+    url: "https://www.socialpilot.co/blog/instagram-reels-trends"
+  - name: "Later (릴스)"
+    url: "https://later.com/blog/instagram-reels-trends"
+  - name: "Virlo (틱톡·릴스 월간)"
+    url: "https://virlo.ai/trends/{month}"
+
+# 숏폼 관련 뉴스 (구글 뉴스, 최근 7일)
+shortform_news:
+  - {q: "TikTok trend", lang: "en"}
+  - {q: "Instagram Reels trend", lang: "en"}
+  - {q: "숏폼 챌린지", lang: "ko"}
+  - {q: "릴스 유행", lang: "ko"}
+
+# ② 서울 라이프: 서울 시그널이 매일 모으는 데이터를 그대로 가져와요.
+seoul_signal:
+  data_url: "https://raw.githubusercontent.com/gm020324-spec/seoul-signal/main/docs/data"
+  dashboard_url: "https://gm020324-spec.github.io/seoul-signal/"
+
+# ③ AI 인플루언서 동향 (구글 뉴스, 최근 7일)
+ai_influencer_news:
+  - {q: "\"AI influencer\"", lang: "en"}
+  - {q: "\"virtual influencer\"", lang: "en"}
+  - {q: "AI 인플루언서", lang: "ko"}
+  - {q: "가상 인플루언서", lang: "ko"}
+
+# 구글 뉴스 언어 설정
+news_locales:
+  en: {hl: "en-US", gl: "US", ceid: "US:en"}
+  ko: {hl: "ko", gl: "KR", ceid: "KR:ko"}
+
+# 지난 리포트를 몇 주치 보관할지
+keep_weeks: 12
