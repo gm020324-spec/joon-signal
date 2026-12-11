@@ -124,7 +124,7 @@ JSON으로만 답하라:
 
 def weekly_plan(context, joon, lang):
     """트렌드별 준 적합도 판정 + 서울 라이프 소재 + AI 인플루언서 요약 + 에피소드 3개."""
-    prompt = f"""너는 AI 인플루언서 '준(Joon)'의 숏폼 기획을 돕는 PD다. 준의 컨셉은 패션이 아니라 '서울 일상 공감 릴스'다.
+    prompt = f"""너는 AI 인플루언서 '준(Joon)'의 숏폼 기획을 돕는 PD다. 준의 컨셉은 '일상 공감 릴스'다. 패션도 서울도 주제가 아니라 준의 일상에 묻어나는 요소다.
 아래 [준 설정]을 기준으로, [이번 주 데이터]를 보고 다음 주 기획을 짜라.
 데이터에 없는 사실·숫자는 만들지 마라. 근거가 약하면 그렇다고 써라.
 
@@ -141,7 +141,7 @@ def weekly_plan(context, joon, lang):
    fit = go(그대로 쓸 수 있음) | adapt(준에 맞게 바꾸면 가능) | skip(맞지 않음)
    reason: 판정 이유 한 문장. conflict_rules에 걸리면 어떤 충돌인지 써라.
    angle: go/adapt면 준이 어떻게 쓰면 되는지 한 문장 (skip이면 빈 문자열).
-3. seoul: seoul_life 데이터(외국인 관심이 오르는 서울 키워드)를 준의 Seoul Daily 소재(출퇴근, 날씨, 동네, 카페, 편의점)로 연결하라.
+3. seoul: seoul_life 데이터(외국인 관심이 오르는 서울 키워드)에서 준의 일상 장면(출퇴근, 날씨, 동네, 카페, 편의점)의 배경으로 쓸 만한 것만 골라라. 서울 명소 소개가 되면 안 된다.
    note: 한두 문장. picks: 소재 최대 2개 [{{"keyword": "...", "idea": "준이 할 수 있는 한 장면"}}].
    K-pop·드라마처럼 준과 거리가 먼 키워드는 억지로 쓰지 마라.
 4. ai_influencers: ai_influencer_news를 보고
@@ -149,8 +149,8 @@ def weekly_plan(context, joon, lang):
    flags: 준이 참고하거나 피해야 할 헤드라인 최대 4개 [{{"id": "헤드라인 id", "note": "왜 중요한지"}}].
 5. ideas: 다음 주에 찍을 에피소드 정확히 3개.
    - template은 go/adapt 판정을 받은 트렌드나 '자체 시리즈'만 쓴다. skip 판정 트렌드는 절대 쓰지 마라.
-   - 셋 중 최소 하나는 A. Seoul Daily 축, 최소 하나는 With Her 또는 Friends & Home 축. 옷이 주제인 D 축은 3개 중 최대 하나.
-   - 1차 타겟은 해외 2030. 공감은 '누구나 겪는 상황 × 서울만의 디테일'로 만든다. 한국어를 몰라도 첫 2초에 이해되는 영어 훅.
+   - 셋 중 최소 하나는 A. Everyday 축, 최소 하나는 With Her 또는 Friends & Home 축. 옷이 주제인 D 축은 3개 중 최대 하나.
+   - 1차 타겟은 해외 2030. 주인공은 준의 상황이고 서울은 배경일 뿐이다. 배경을 다른 도시로 바꿔도 성립하는 아이디어만 쓰고, title과 last_line에 Seoul이나 지명을 넣지 마라.
    - conflict_rules를 어기는 연출(커플 투샷, 소프트런칭, 댄스, 립싱크)은 넣지 마라.
    - recent_ideas와 겹치지 않게.
    - 각 항목: axis(content_axes의 A~E 중 하나와 이름), title(영어 훅 한 줄), template(쓴 트렌드 이름 또는 '자체 시리즈'),

@@ -121,7 +121,7 @@ footer{margin-top:40px;color:var(--text3);font-size:12px}
   <section>
     <div class="num-label">03</div>
     <h2>서울 일상</h2>
-    <p class="desc" id="seoulDesc">서울 시그널이 모은 영어권의 서울 관심도예요. 준의 Seoul Daily 편 소재로 쓸 만한 것을 골랐어요.</p>
+    <p class="desc" id="seoulDesc">서울 시그널이 모은 영어권의 서울 관심도예요. 준의 Everyday 편 소재로 쓸 만한 것을 골랐어요.</p>
     <div class="cols">
       <div>
         <h3>분야별 관심 점유율 (최근 7일, 영어 위키백과 조회수)</h3>
@@ -266,7 +266,7 @@ function newsList(boxId, items, emptyText) {
 function renderSeoul(w) {
   const d = w.seoul && w.seoul.data;
   const link0 = safeUrl(META.seoul_dashboard);
-  $("seoulDesc").textContent = `서울 시그널이 모은 영어권의 서울 관심도예요${d && d.as_of ? ` (${d.as_of} 기준)` : ""}. 준의 Seoul Daily 편 소재로 쓸 만한 것을 골랐어요.`;
+  $("seoulDesc").textContent = `서울 시그널이 모은 영어권의 서울 관심도예요${d && d.as_of ? ` (${d.as_of} 기준)` : ""}. 준의 Everyday 편 소재로 쓸 만한 것을 골랐어요.`;
   if (link0) { $("seoulDesc").append(" "); $("seoulDesc").append(link("서울 시그널 열기 →", link0)); }
   const sh = $("seoulShares"); sh.innerHTML = "";
   const sp = $("seoulSpikes"); sp.innerHTML = "";
