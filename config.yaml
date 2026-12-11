@@ -6,7 +6,7 @@
 
 project:
   name: "준 시그널"
-  subtitle: "준의 숏폼 기획을 위한 주간 트렌드"
+  subtitle: "준의 서울 일상 공감 릴스 기획을 위한 주간 트렌드"
 
 # AI 설정 (Gemini). 모델이 없어지면 다음 모델로 자동 전환해요.
 ai:
@@ -33,12 +33,17 @@ trend_pages:
   - name: "Virlo (틱톡·릴스 월간)"
     url: "https://virlo.ai/trends/{month}"
 
-# 숏폼 관련 뉴스 (구글 뉴스, 최근 7일)
+# 숏폼·공감 콘텐츠 뉴스 (구글 뉴스, 최근 7일)
+# 준의 컨셉이 '서울 일상 공감 릴스'라서 일상·공감 키워드도 함께 봐요.
 shortform_news:
   - {q: "TikTok trend", lang: "en"}
   - {q: "Instagram Reels trend", lang: "en"}
+  - {q: "relatable reels trend", lang: "en"}
+  - {q: "Seoul daily life TikTok", lang: "en"}
   - {q: "숏폼 챌린지", lang: "ko"}
   - {q: "릴스 유행", lang: "ko"}
+  - {q: "공감 릴스", lang: "ko"}
+  - {q: "직장인 공감 숏폼", lang: "ko"}
 
 # ② 서울 라이프: 서울 시그널이 매일 모으는 데이터를 그대로 가져와요.
 seoul_signal:
