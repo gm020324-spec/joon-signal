@@ -48,6 +48,15 @@ conflict_rules:
   - "라이선스 음원 → 협찬 편은 원본 소리. 비즈니스 계정이면 사용 가능 여부 확인"
   - "음원 트렌드는 7~10일이면 지나감 → 오래 가는 포맷 트렌드를 우선"
 
+# AI 판정과 상관없이 항상 '패스'로 처리할 트렌드 이름 조각 (소문자, 부분 일치)
+banned_templates:
+  - "soft launch"
+  - "softlaunch"
+  - "my moon my man"
+  - "couple"
+  - "boyfriend"
+  - "girlfriend"
+
 caption_style: >
   영어 한두 문장 + 끝에 한국어 말버릇 하나(필요할 때만). 감탄사·이모지는 거의 쓰지 않는다.
   예: "Line 2, 8:42. Didn't get on. Didn't get on the next one either."

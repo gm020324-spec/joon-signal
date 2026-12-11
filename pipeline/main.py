@@ -151,6 +151,13 @@ def run(config_path=None, joon_path=None, data_dir=None, today=None, pause=4):
 
     # 5) 합치기
     verdicts = {v.get("key"): v for v in plan.get("trends", [])}
+    # joon.yaml의 banned_templates에 걸리는 트렌드는 AI 판정과 상관없이 패스로 고정한다
+    banned = [b.lower() for b in joon.get("banned_templates", [])]
+    for t in trends:
+        hit = next((b for b in banned if b in t["name"].lower() or b in t["key"]), None)
+        if hit:
+            verdicts[t["key"]] = {"key": t["key"], "fit": "skip", "angle": "",
+                                  "reason": f"준의 금지 템플릿('{hit}')에 해당해요. 커플 투샷·소프트런칭은 연애 투사 위험이 있어요."}
     for t in trends:
         v = verdicts.get(t["key"], {})
         t["fit"] = v.get("fit") if v.get("fit") in ("go", "adapt", "skip") else None
